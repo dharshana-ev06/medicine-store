@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Garuda360 — Premium Cosmetic Medicine & Skincare</title>
+  <meta name="description" content="Premium cosmetic medicine, skincare, and beauty products. Dermatologist-approved, clinically proven formulations for radiant skin.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root { --beauty-pink: #E84B89; --beauty-rose: #F4A6C1; --beauty-gold: #D4AF37; --beauty-light: #FFF5F7; }
+    .hero { 
+      min-height: 600px; display: flex; align-items: center; justify-content: center; flex-direction: column;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero::before { content: ''; position: absolute; top: -50%; right: -10%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(232,75,137,.15), transparent); border-radius: 50%; }
+    .hero::after { content: ''; position: absolute; bottom: -30%; left: 5%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(244,166,193,.1), transparent); border-radius: 50%; }
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2.5rem; }
+    .feature-card { 
+      text-align: center; padding: 3rem 2.5rem; 
+      background: linear-gradient(135deg, rgba(232,75,137,.05), rgba(212,175,55,.05)); 
+      border-radius: var(--radius-lg); border: 1.5px solid rgba(232,75,137,.1);
+      transition: all var(--transition);
+    }
+    .feature-card:hover { transform: translateY(-12px); border-color: var(--beauty-pink); background: linear-gradient(135deg, rgba(232,75,137,.1), rgba(212,175,55,.05)); }
+    .feature-icon { font-size: 3.2rem; background: linear-gradient(135deg, var(--beauty-pink), var(--beauty-gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 1rem; }
+    .categories-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1.8rem; margin-bottom: 2rem; }
+    .cat-card { text-align: center; padding: 2.5rem 2rem; border-radius: var(--radius-lg); background: var(--white); box-shadow: 0 8px 24px rgba(0,0,0,.08); cursor: pointer; transition: all var(--transition); border: 2px solid transparent; }
+    .cat-card:hover { background: linear-gradient(135deg, var(--beauty-pink), var(--beauty-rose)); color: #fff; transform: translateY(-12px); box-shadow: 0 16px 40px rgba(232,75,137,.2); }
+    .cat-card:hover i, .cat-card:hover p { color: #fff; }
+    .cat-card i { font-size: 2.8rem; color: var(--beauty-pink); margin-bottom: 1rem; display: block; transition: all var(--transition); }
+    .cat-card h4 { font-size: 1rem; margin-bottom: .4rem; font-weight: 700; }
+    .cat-card p { font-size: .8rem; line-height: 1.4; }
+    .promo-banner { background: linear-gradient(135deg, var(--beauty-pink), var(--beauty-rose)); color: #fff; padding: 3rem; border-radius: var(--radius-lg); text-align: center; margin: 3rem 0; }
+    .promo-banner h2 { color: #fff; margin-bottom: 1rem; }
+    .promo-banner p { color: rgba(255,255,255,.9); font-size: 1.1rem; margin-bottom: 1.5rem; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); box-shadow: 0 4px 20px rgba(0,0,0,.1);">
+    <a href="index.html" class="navbar-brand"><i class="fas fa-leaf" style="color: var(--beauty-pink);"></i> Garuda360</a>
+    <ul class="navbar-nav">
+      <li><a href="index.html"       class="nav-link active">Home</a></li>
+      <li><a href="products.html"    class="nav-link">Shop</a></li>
+      <li><a href="contact.html"     class="nav-link">Support</a></li>
+      <li><a href="cart.html"        class="nav-link cart-badge"><i class="fas fa-shopping-bag"></i><span class="badge" id="cart-count" style="display:none;background:var(--beauty-pink);">0</span></a></li>
+      <li id="nav-auth">
+        <a href="login.html" class="btn btn-primary btn-sm" style="background: linear-gradient(135deg, var(--beauty-pink), var(--beauty-rose));border:none;">Login</a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div style="max-width:850px;text-align:center;position:relative;z-index:1;">
+      <h1 style="color: #fff; font-size: 3.2rem; margin-bottom: 1rem;">Radiant Skin Starts Here</h1>
+      <p style="color: rgba(255,255,255,.85); font-size: 1.2rem; margin-bottom: 2.5rem; line-height: 1.6;">Dermatologist-approved cosmetic treatments and premium skincare. Science meets beauty.</p>
+      <div class="search-wrap" style="margin-bottom:3rem;">
+        <input type="text" id="hero-search" placeholder="Search serums, moisturizers, masks…" autocomplete="off" style="font-size: 1.05rem; padding: 1.1rem 3.5rem 1.1rem 1.5rem;">
+        <button class="search-btn" onclick="heroSearch()" style="background: linear-gradient(135deg, var(--beauty-pink), var(--beauty-rose));"><i class="fas fa-search"></i></button>
+      </div>
+      <div class="hero-actions">
+        <a href="products.html" class="btn btn-primary btn-lg" style="background: linear-gradient(135deg, var(--beauty-pink), var(--beauty-rose));border:none;"><i class="fas fa-shopping-bag"></i> Explore Collection</a>
+        <a href="login.html" class="btn btn-outline btn-lg" style="border-color:#fff;color:#fff;border-width:2px;"><i class="fas fa-user"></i> Sign In</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2 style="color: var(--beauty-pink);">Shop by Category</h2>
+        <p>Find your perfect skincare solution</p>
+      </div>
+      <div class="categories-row" id="categories-row">
+        <!-- loaded by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Promo Banner -->
+  <div class="container">
+    <div class="promo-banner">
+      <h2>✨ Summer Collection Now Live</h2>
+      <p>Get 30% OFF on all sun protection & brightening products</p>
+      <a href="products.html?cat=6" class="btn btn-primary btn-lg" style="background:#fff;color:var(--beauty-pink);border:none;margin-top:1rem;">Shop Collection</a>
+    </div>
+  </div>
+
+  <!-- Featured Products -->
+  <section class="section" style="background:var(--beauty-light);">
+    <div class="container">
+      <div class="section-title d-flex justify-between align-center">
+        <div><h2 style="color: var(--beauty-pink);">Bestselling Products</h2><p>Our customer favorites</p></div>
+        <a href="products.html" class="btn btn-outline" style="border-color: var(--beauty-pink); color: var(--beauty-pink);">View All <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="products-grid" id="featured-grid">
+        <!-- loaded by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title text-center" style="margin-bottom: 3rem;">
+        <h2 style="color: var(--beauty-pink);">Why Choose Garuda360</h2>
+        <p>Premium quality, dermatologist-trusted cosmetic medicine</p>
+      </div>
+      <div class="features">
+        <div class="feature-card card">
+          <div class="feature-icon"><i class="fas fa-flask-vial"></i></div>
+          <h3>Clinically Proven</h3>
+          <p>All products are dermatologist-tested and clinically proven for effectiveness and safety.</p>
+        </div>
+        <div class="feature-card card">
+          <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+          <h3>Natural Ingredients</h3>
+          <p>Formulated with premium natural and organic ingredients for visible results.</p>
+        </div>
+        <div class="feature-card card">
+          <div class="feature-icon"><i class="fas fa-crown"></i></div>
+          <h3>Premium Quality</h3>
+          <p>Only the finest cosmetic-grade formulations from trusted international brands.</p>
+        </div>
+        <div class="feature-card card">
+          <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+          <h3>Fast Shipping</h3>
+          <p>Express delivery in 24-48 hours. Trackable, insured shipments to your door.</p>
+        </div>
+        <div class="feature-card card">
+          <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+          <h3>100% Authentic</h3>
+          <p>All products come with authenticity certificates directly from manufacturers.</p>
+        </div>
+        <div class="feature-card card">
+          <div class="feature-icon"><i class="fas fa-life-ring"></i></div>
+          <h3>Expert Support</h3>
+          <p>Get personalized skincare advice from our beauty experts and dermatologists 24/7.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-top: 2px solid var(--beauty-pink);">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo" style="background: linear-gradient(135deg, var(--beauty-pink), var(--beauty-gold));"><i class="fas fa-leaf"></i> Garuda360</div>
+          <p style="font-size:.88rem;margin-top:.5rem;color:rgba(255,255,255,.7);">Premium cosmetic medicine and skincare for radiant, healthy skin. Science-backed beauty solutions.</p>
+        </div>
+        <div>
+          <div class="footer-heading">Shop</div>
+          <ul class="footer-links">
+            <li><a href="products.html"><i class="fas fa-flask-vial" style="margin-right:.4rem;"></i>All Products</a></li>
+            <li><a href="products.html"><i class="fas fa-star" style="margin-right:.4rem;"></i>Best Sellers</a></li>
+            <li><a href="products.html"><i class="fas fa-tag" style="margin-right:.4rem;"></i>On Sale</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Account</div>
+          <ul class="footer-links">
+            <li><a href="login.html"><i class="fas fa-sign-in-alt" style="margin-right:.4rem;"></i>Login</a></li>
+            <li><a href="login.html#register"><i class="fas fa-user-plus" style="margin-right:.4rem;"></i>Register</a></li>
+            <li><a href="dashboard.html"><i class="fas fa-history" style="margin-right:.4rem;"></i>Order History</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Contact</div>
+          <ul class="footer-links">
+            <li><a href="mailto:hello@Garuda360.com"><i class="fas fa-envelope" style="margin-right:.4rem;"></i>hello@Garuda360.com</a></li>
+            <li><a href="tel:+911800123456"><i class="fas fa-phone" style="margin-right:.4rem;"></i>1800-123-456</a></li>
+            <li style="margin-top:.7rem; padding-top:.7rem; border-top: 1px solid rgba(255,255,255,.1);"><strong style="color:#fff;">Open: 9 AM - 9 PM IST</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom" style="border-top-color: rgba(232,75,137,.2);">&copy; 2024 Garuda360. All rights reserved. | <a href="#" style="color:var(--beauty-pink);transition:color var(--transition);">Privacy Policy</a> | <a href="#" style="color:var(--beauty-pink);transition:color var(--transition);">Terms of Service</a></div>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Load categories
+    fetch('php/products.php?action=categories')
+      .then(r => r.json())
+      .then(data => {
+        const icons = { 
+          'Serums & Oils':'fa-droplet',
+          'Face Masks':'fa-mask',
+          'Moisturizers':'fa-spa',
+          'Anti-Aging':'fa-gem',
+          'Cleansers':'fa-water',
+          'Sunscreen':'fa-sun',
+          'Hair Care':'fa-wind',
+          'Body Care':'fa-hand' 
+        };
+        document.getElementById('categories-row').innerHTML = data.categories.map(c => `
+          <a href="products.html?cat=${c.id}" class="cat-card">
+            <i class="fas ${icons[c.name] || c.icon || 'fa-flask-vial'}"></i>
+            <h4>${c.name}</h4>
+            <p style="font-size:.75rem;">${c.description || ''}</p>
+          </a>`).join('');
+      });
+
+    // Load featured products (first 4)
+    fetch('php/products.php?action=list')
+      .then(r => r.json())
+      .then(data => {
+        const items = (data.products || []).slice(0, 4);
+        document.getElementById('featured-grid').innerHTML = items.map(p => `
+          <div class="product-card card product-col">
+            <div class="product-img-wrap">
+              <img src="images/${p.image || 'default.png'}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/300x200?text=Cosmetic'">
+              ${p.sale_price ? `<span class="product-badge" style="background: linear-gradient(135deg, var(--beauty-pink), var(--beauty-rose));">-${Math.round((1-p.sale_price/p.price)*100)}% OFF</span>` : ''}
+              ${p.requires_prescription ? `<span class="rx-badge" style="background: var(--beauty-gold); color: #1a1a2e;">DERMATIST</span>` : ''}
+            </div>
+            <div class="product-info">
+              <div class="product-category" style="color: var(--beauty-pink);">${p.category_name || 'Skincare'}</div>
+              <div class="product-name">${p.name}</div>
+              <div class="product-mfr">${p.manufacturer || 'Premium Brand'}</div>
+              <div class="product-price">
+                <span class="price-current">₹${p.sale_price || p.price}</span>
+                ${p.sale_price ? `<span class="price-original">₹${p.price}</span>` : ''}
+              </div>
+            </div>
+            <div class="card-footer d-flex gap-1">
+              <a href="product-detail.html?id=${p.id}" class="btn btn-outline btn-sm w-100">Details</a>
+              <button class="btn btn-primary btn-sm w-100" data-id="${p.id}" style="background: linear-gradient(135deg, var(--beauty-pink), var(--beauty-rose)); border: none;"
+                      onclick="addToCart(${p.id})" ${p.requires_prescription ? 'disabled title="Prescription required"' : ''}>
+                <i class="fas fa-shopping-bag"></i> Add
+              </button>
+            </div>
+          </div>`).join('');
+      });
+
+    function heroSearch() {
+      const q = document.getElementById('hero-search').value.trim();
+      if (q) location.href = `products.html?q=${encodeURIComponent(q)}`;
+    }
+    document.getElementById('hero-search').addEventListener('keydown', e => { if (e.key === 'Enter') heroSearch(); });
+
+    // Update nav if logged in
+    fetch('php/auth.php?action=check')
+      .then(r => r.json())
+      .then(d => {
+        if (d.success) {
+          document.getElementById('nav-auth').innerHTML = `
+            <a href="dashboard.html" class="btn btn-outline btn-sm" style="border-color: var(--beauty-pink); color: var(--beauty-pink);">${d.name.split(' ')[0]}</a>`;
+        }
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details — Garuda360 | Skincare</title>
+  <meta name="description" content="View ingredients, dosage instructions, manufacturer, and pricing for this premium product.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root { --beauty-pink: #E84B89; --beauty-rose: #F4A6C1; --beauty-gold: #D4AF37; --beauty-light: #FFF5F7; }
+    body { background: var(--gray-100); }
+    .detail-grid { display: grid; grid-template-columns: 450px 1fr; gap: 3rem; margin: 3rem auto; background: var(--white); border-radius: var(--radius-lg); padding: 3rem; box-shadow: var(--shadow); border: 1.5px solid rgba(232,75,137,.1); }
+    .detail-img-wrap { border-radius: var(--radius-lg); background: linear-gradient(135deg, var(--beauty-light), #fff); padding: 2rem; border: 1px solid var(--gray-300); display: flex; align-items: center; justify-content: center; height: 400px; position: relative; }
+    .detail-img-wrap img { max-height: 100%; max-width: 100%; object-fit: contain; }
+    .detail-info h1 { color: var(--gray-900); font-size: 2.2rem; font-weight: 800; margin-bottom: .5rem; line-height: 1.2; }
+    .detail-meta { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; font-size: .85rem; }
+    .meta-badge { background: var(--beauty-light); color: var(--beauty-pink); font-weight: 700; padding: .3rem .8rem; border-radius: 99px; border: 1px solid rgba(232,75,137,.2); }
+    .meta-badge.rx { background: var(--beauty-gold); color: #1a1a2e; border: none; }
+    .detail-price { font-size: 2rem; font-weight: 900; display: flex; align-items: center; gap: 1rem; margin-bottom: 2rem; }
+    .detail-price .current { background: linear-gradient(135deg, var(--beauty-pink), var(--beauty-gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .detail-price .original { font-size: 1.2rem; color: var(--gray-500); text-decoration: line-through; font-weight: 500; }
+    .detail-desc { color: var(--gray-700); margin-bottom: 2rem; line-height: 1.7; font-size: 1.05rem; }
+    .detail-specs { border-top: 1px solid var(--gray-100); border-bottom: 1px solid var(--gray-100); padding: 1.5rem 0; margin-bottom: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .spec-item { font-size: .92rem; }
+    .spec-label { font-weight: 700; color: var(--gray-900); display: block; margin-bottom: .2rem; }
+    .spec-value { color: var(--gray-500); }
+    .action-row { display: flex; gap: 1rem; align-items: center; }
+    .qty-selector { display: flex; align-items: center; border: 2px solid var(--gray-300); border-radius: var(--radius); overflow: hidden; background: var(--white); height: 48px; }
+    .qty-selector button { border: none; background: none; width: 44px; height: 100%; cursor: pointer; font-size: 1.2rem; font-weight: 700; color: var(--gray-700); transition: all var(--transition); }
+    .qty-selector button:hover { background: var(--gray-100); color: var(--beauty-pink); }
+    .qty-selector input { width: 50px; text-align: center; border: none; height: 100%; font-weight: 700; font-family: var(--font); font-size: 1rem; outline: none; }
+    .qty-selector input::-webkit-outer-spin-button, .qty-selector input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    .stock-tag { font-size: .88rem; font-weight: 700; display: flex; align-items: center; gap: .4rem; }
+    .stock-tag.in { color: var(--success); }
+    .stock-tag.low { color: var(--warning); }
+    .stock-tag.out { color: var(--danger); }
+    @media (max-width: 768px) { .detail-grid { grid-template-columns: 1fr; padding: 1.5rem; } .detail-img-wrap { height: 300px; } }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); box-shadow: 0 4px 20px rgba(0,0,0,.1);">
+    <a href="index.html" class="navbar-brand"><i class="fas fa-leaf" style="color: var(--beauty-pink);"></i> Garuda360</a>
+    <ul class="navbar-nav">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="products.html" class="nav-link">Shop</a></li>
+      <li><a href="contact.html" class="nav-link">Support</a></li>
+      <li><a href="cart.html" class="nav-link cart-badge"><i class="fas fa-shopping-bag"></i><span class="badge" id="cart-count" style="display:none;background:var(--beauty-pink);">0</span></a></li>
+      <li id="nav-auth"><a href="login.html" class="btn btn-primary btn-sm" style="background: linear-gradient(135deg, var(--beauty-pink), var(--beauty-rose));border:none;">Login</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <div class="detail-grid" id="product-detail-container">
+      <div style="grid-column:1/-1; text-align:center; padding:5rem;">
+        <i class="fas fa-spinner fa-spin fa-3x" style="color:var(--beauty-pink)"></i>
+        <p class="mt-2">Loading product details...</p>
+      </div>
+    </div>
+  </div>
+
+  <footer style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: rgba(255,255,255,.7); text-align: center; padding: 2rem; border-top: 2px solid var(--beauty-pink); margin-top: 5rem;">
+    <p>&copy; 2024 Garuda360. All rights reserved.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Get product ID from URL query parameters
+    const urlParams = new URLSearchParams(location.search);
+    const productId = parseInt(urlParams.get('id') || 0);
+
+    if (!productId) {
+      document.getElementById('product-detail-container').innerHTML = `
+        <div style="grid-column: 1/-1; text-align: center; padding: 5rem;">
+          <i class="fas fa-exclamation-triangle fa-3x" style="color:var(--danger); margin-bottom:1rem;"></i>
+          <h2>Product Not Found</h2>
+          <p>Please check the URL or return to our shop catalog.</p>
+          <a href="products.html" class="btn btn-primary mt-2">Go to Shop</a>
+        </div>
+      `;
+    } else {
+      loadProductDetails();
+    }
+
+    async function loadProductDetails() {
+      try {
+        const response = await fetch(`php/products.php?action=get&id=${productId}`);
+        const data = await response.json();
+        
+        if (!data.success || !data.product) {
+          document.getElementById('product-detail-container').innerHTML = `
+            <div style="grid-column: 1/-1; text-align: center; padding: 5rem;">
+              <i class="fas fa-exclamation-triangle fa-3x" style="color:var(--danger); margin-bottom:1rem;"></i>
+              <h2>Product Not Found</h2>
+              <p>The product you are looking for does not exist or has been removed.</p>
+              <a href="products.html" class="btn btn-primary mt-2">Go to Shop</a>
+            </div>
+          `;
+          return;
+        }
+
+        const p = data.product;
+        
+        // Update Title dynamically
+        document.title = `${p.name} — Garuda360`;
+
+        // Stock Tag logic
+        let stockHtml = '';
+        if (p.stock === 0) {
+          stockHtml = `<span class="stock-tag out"><i class="fas fa-times-circle"></i> Out of Stock</span>`;
+        } else if (p.stock < 20) {
+          stockHtml = `<span class="stock-tag low"><i class="fas fa-exclamation-triangle"></i> Only ${p.stock} left in stock</span>`;
+        } else {
+          stockHtml = `<span class="stock-tag in"><i class="fas fa-check-circle"></i> In Stock (${p.stock} available)</span>`;
+        }
+
+        const containerHtml = `
+          <!-- Product Image Column -->
+          <div class="detail-img-wrap">
+            <img src="images/${p.image || 'default.png'}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/400x300?text=${encodeURIComponent(p.name)}'">
+            ${p.sale_price ? `<span class="product-badge" style="background: linear-gradient(135deg, var(--beauty-pink), var(--beauty-rose));">Sale</span>` : ''}
+          </div>
+
+          <!-- Product Details Column -->
+          <div class="detail-info">
+            <div class="detail-meta">
+              <span class="meta-badge">${p.category_name || 'Cosmetics'}</span>
+              ${p.requires_prescription ? `<span class="meta-badge rx"><i class="fas fa-prescription-bottle-medical"></i> Dermatologist Recommended</span>` : ''}
+              ${stockHtml}
+            </div>
+
+            <h1 id="detail-item-title">${p.name}</h1>
+            <p style="font-size: 1.1rem; font-weight: 500; color: var(--beauty-pink); margin-bottom: 1.5rem;">Manufactured by ${p.manufacturer || 'Premium Skincare Brand'}</p>
+
+            <div class="detail-price">
+              <span class="current">₹${(p.sale_price || p.price).toFixed(2)}</span>
+              ${p.sale_price ? `<span class="original">₹${p.price.toFixed(2)}</span>` : ''}
+            </div>
+
+            <div class="detail-desc">
+              <h3 style="color:var(--gray-900); margin-bottom:.5rem;">About this product</h3>
+              <p style="color:var(--gray-700);">${p.description || 'No product details or specification available. Formulated with premium cosmetic ingredients for ultimate skincare protection.'}</p>
+            </div>
+
+            <div class="detail-specs">
+              <div class="spec-item">
+                <span class="spec-label">Directions / Application:</span>
+                <span class="spec-value">${p.dosage || 'Apply as directed by dermatologist or package instructions.'}</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-label">Availability Status:</span>
+                <span class="spec-value">${p.status === 'active' ? 'Active Collection' : 'Discontinued / Inactive'}</span>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <div class="qty-selector">
+                <button type="button" onclick="adjustQty(-1)">−</button>
+                <input type="number" id="detail-qty" value="1" min="1" max="${p.stock || 1}">
+                <button type="button" onclick="adjustQty(1)">+</button>
+              </div>
+              <button class="btn btn-primary" id="detail-add-btn" style="padding:0.9rem 2.5rem; height:48px;" onclick="handleAddCart(${p.id}, ${p.stock})" ${p.stock === 0 ? 'disabled' : ''}>
+                <i class="fas fa-shopping-bag"></i> ${p.stock === 0 ? 'Out of Stock' : 'Add to Shopping Bag'}
+              </button>
+            </div>
+
+            <div style="margin-top:2.5rem;">
+              <a href="products.html" style="font-weight:600; color:var(--beauty-pink); text-decoration:none;"><i class="fas fa-arrow-left"></i> Back to Collections</a>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('product-detail-container').innerHTML = containerHtml;
+      } catch (err) {
+        document.getElementById('product-detail-container').innerHTML = `
+          <div style="grid-column: 1/-1; text-align: center; padding: 5rem;">
+            <i class="fas fa-exclamation-triangle fa-3x" style="color:var(--danger); margin-bottom:1rem;"></i>
+            <h2>Error Loading Product</h2>
+            <p>An unexpected error occurred while loading this product. Please try again later.</p>
+          </div>
+        `;
+      }
+    }
+
+    function adjustQty(change) {
+      const input = document.getElementById('detail-qty');
+      if (!input) return;
+      const maxVal = parseInt(input.max) || 99;
+      let val = parseInt(input.value) || 1;
+      val += change;
+      if (val < 1) val = 1;
+      if (val > maxVal) val = maxVal;
+      input.value = val;
+    }
+
+    async function handleAddCart(id, maxStock) {
+      const input = document.getElementById('detail-qty');
+      const qty = parseInt(input.value) || 1;
+      if (qty > maxStock) {
+        showToast('Insufficient stock available', 'warning');
+        return;
+      }
+      
+      const addBtn = document.getElementById('detail-add-btn');
+      addBtn.disabled = true;
+      addBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Adding...';
+      
+      try {
+        const response = await api('cart.php?action=add', { medicine_id: id, quantity: qty });
+        if (response.success) {
+          showToast('Successfully added to cart!', 'success');
+          updateCartBadge();
+        } else {
+          showToast(response.message || 'Please log in to continue', 'danger');
+        }
+      } catch (err) {
+        showToast('Error connecting to database', 'danger');
+      } finally {
+        addBtn.disabled = false;
+        addBtn.innerHTML = '<i class="fas fa-shopping-bag"></i> Add to Shopping Bag';
+      }
+    }
+
+    // Update session nav state
+    fetch('php/auth.php?action=check')
+      .then(r => r.json())
+      .then(d => {
+        if (d.success) {
+          document.getElementById('nav-auth').innerHTML = `
+            <a href="${d.role==='admin'?'admin.html':'dashboard.html'}" class="btn btn-outline btn-sm" style="border-color: var(--beauty-pink); color: var(--beauty-pink);">${d.name.split(' ')[0]}</a>`;
+        }
+      });
+  </script>
+</body>
+</html>

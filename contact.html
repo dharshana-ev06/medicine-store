@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — Garuda360</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    :root { --beauty-pink: #E84B89; --beauty-rose: #F4A6C1; --beauty-gold: #D4AF37; }
+    .contact-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .contact-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .contact-header h1 {
+      font-size: 2.5rem;
+      color: var(--beauty-pink);
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-header p {
+      font-size: 1.1rem;
+      color: var(--gray-600);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .contact-card {
+      background: white;
+      border: 1.5px solid rgba(232,75,137,.15);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(232,75,137,.08);
+      transition: all 0.3s ease;
+    }
+
+    .contact-card:hover {
+      box-shadow: 0 12px 32px rgba(232,75,137,.15);
+      border-color: var(--beauty-pink);
+    }
+
+    .contact-card h2 {
+      font-size: 1.5rem;
+      color: var(--beauty-pink);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .contact-card h2 i {
+      color: var(--beauty-gold);
+      font-size: 1.8rem;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .contact-info-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .contact-info-item i {
+      color: var(--beauty-pink);
+      font-size: 1.3rem;
+      margin-top: 0.25rem;
+      min-width: 1.5rem;
+    }
+
+    .contact-info-text {
+      flex: 1;
+    }
+
+    .contact-info-text label {
+      font-weight: 600;
+      color: var(--beauty-pink);
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .contact-info-text p {
+      color: var(--gray-700);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .contact-info-text a {
+      color: var(--beauty-pink);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .contact-info-text a:hover {
+      color: var(--beauty-rose);
+    }
+
+    .login-prompt {
+      background: var(--beauty-light);
+      border: 2px dashed var(--beauty-pink);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      color: var(--gray-600);
+    }
+
+    .login-prompt h3 {
+      color: var(--beauty-pink);
+      margin-bottom: 1rem;
+    }
+
+    .login-prompt a {
+      color: var(--beauty-pink);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+
+    .login-prompt a:hover {
+      color: var(--beauty-rose);
+    }
+
+    .contact-form-section {
+      background: white;
+      border: 1.5px solid rgba(232,75,137,.15);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 4px 20px rgba(232,75,137,.08);
+      grid-column: 1 / -1;
+    }
+
+    .contact-form-section h2 {
+      font-size: 1.5rem;
+      color: var(--beauty-pink);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .contact-form-section h2 i {
+      color: var(--beauty-gold);
+      font-size: 1.8rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-row.full {
+      grid-template-columns: 1fr;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-label {
+      font-weight: 500;
+      color: var(--beauty-pink);
+      margin-bottom: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    .form-control {
+      padding: 0.75rem 1rem;
+      border: 1.5px solid rgba(232,75,137,.2);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--beauty-pink);
+      box-shadow: 0 0 0 3px rgba(232, 75, 137, 0.1);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 150px;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, var(--beauty-pink), var(--beauty-rose));
+      color: white;
+      border: none;
+      padding: 0.875rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-submit:hover {
+      background: linear-gradient(135deg, #C63875, #E63A82);
+      box-shadow: 0 12px 32px rgba(232,75,137,.15);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-header h1 {
+        font-size: 1.8rem;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-container {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar-brand"><i class="fas fa-leaf"></i> Garuda360</a>
+    <ul class="navbar-nav">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="products.html" class="nav-link">Shop</a></li>
+      <li><a href="contact.html" class="nav-link active">Support</a></li>
+      <li><a href="cart.html" class="nav-link cart-badge"><i class="fas fa-shopping-bag"></i><span class="badge" id="cart-count" style="display:none;background:#1F2937;">0</span></a></li>
+      <li id="nav-auth"></li>
+    </ul>
+    <a href="cart.html" class="cart-icon" style="display:none;">
+      <i class="fas fa-shopping-bag"></i>
+      <span id="cart-badge">0</span>
+    </a>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="contact-container">
+    <div class="contact-header">
+      <h1><i class="fas fa-headset" style="color: #1F2937;"></i> Contact Us</h1>
+      <p>We're here to help. Get in touch with us or view your profile information.</p>
+    </div>
+
+    <div class="contact-grid">
+      <!-- USER DETAILS SECTION -->
+      <div class="contact-card" id="user-section" style="display:none;">
+        <h2><i class="fas fa-user"></i> Your Profile</h2>
+        <div class="contact-info" id="user-info"></div>
+      </div>
+
+      <!-- LOGIN PROMPT SECTION -->
+      <div class="contact-card" id="login-section">
+        <div class="login-prompt">
+          <h3><i class="fas fa-sign-in-alt"></i> Sign In Required</h3>
+          <p>Sign in to view your profile information and contact preferences.</p>
+          <br>
+          <a href="login.html">Sign In Now</a>
+        </div>
+      </div>
+
+      <!-- GARUDA360 CONTACT DETAILS -->
+      <div class="contact-card">
+        <h2><i class="fas fa-building"></i> Garuda360 Contact</h2>
+        <div class="contact-info">
+          <div class="contact-info-item">
+            <i class="fas fa-map-marker-alt"></i>
+            <div class="contact-info-text">
+              <label>Address</label>
+              <p>Garuda360 Pharmaceuticals<br>123 Medical Plaza, Health Avenue<br>Mumbai, Maharashtra 400001, India</p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <i class="fas fa-phone"></i>
+            <div class="contact-info-text">
+              <label>Phone</label>
+              <p><a href="tel:+919876543210">+91 98765 43210</a><br>
+              <a href="tel:+919876543211">+91 98765 43211</a><br>
+              Mon-Fri, 9AM-6PM IST</p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <i class="fas fa-envelope"></i>
+            <div class="contact-info-text">
+              <label>Email</label>
+              <p><a href="mailto:support@garuda360.com">support@garuda360.com</a><br>
+              <a href="mailto:info@garuda360.com">info@garuda360.com</a></p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <i class="fas fa-clock"></i>
+            <div class="contact-info-text">
+              <label>Business Hours</label>
+              <p>Monday - Friday: 9:00 AM - 6:00 PM<br>
+              Saturday: 10:00 AM - 4:00 PM<br>
+              Sunday: Closed</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONTACT FORM SECTION -->
+    <div class="contact-form-section">
+      <h2><i class="fas fa-paper-plane"></i> Send Us a Message</h2>
+      <form id="contact-form" onsubmit="sendMessage(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="msg-name">Full Name</label>
+            <input type="text" id="msg-name" class="form-control" placeholder="Your Name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="msg-email">Email Address</label>
+            <input type="email" id="msg-email" class="form-control" placeholder="you@email.com" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="msg-phone">Phone Number</label>
+            <input type="tel" id="msg-phone" class="form-control" placeholder="+91 98765 43210">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="msg-subject">Subject</label>
+            <input type="text" id="msg-subject" class="form-control" placeholder="How can we help?" required>
+          </div>
+        </div>
+
+        <div class="form-row full">
+          <div class="form-group">
+            <label class="form-label" for="msg-message">Message</label>
+            <textarea id="msg-message" class="form-control" placeholder="Tell us more about your inquiry..." required></textarea>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-submit">
+          <i class="fas fa-send"></i> Send Message
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-section">
+        <h4><i class="fas fa-leaf"></i> Garuda360</h4>
+        <p>Your trusted partner for quality medicines and healthcare solutions.</p>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="login.html">Account</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Contact Info</h4>
+        <ul>
+          <li><a href="mailto:support@garuda360.com">support@garuda360.com</a></li>
+          <li><a href="tel:+919876543210">+91 98765 43210</a></li>
+          <li>Mumbai, India</li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Follow Us</h4>
+        <div style="display: flex; gap: 1rem;">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 Garuda360 Pharmaceuticals. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Check user login status and display accordingly
+    async function checkUserStatus() {
+      try {
+        const response = await api('auth.php?action=check');
+        if (response.logged_in && response.user_id) {
+          displayUserInfo(response);
+        } else {
+          displayLoginPrompt();
+        }
+      } catch (error) {
+        displayLoginPrompt();
+      }
+    }
+
+    function displayUserInfo(user) {
+      const userSection = document.getElementById('user-section');
+      const loginSection = document.getElementById('login-section');
+      const userInfo = document.getElementById('user-info');
+
+      userInfo.innerHTML = `
+        <div class="contact-info-item">
+          <i class="fas fa-user-circle"></i>
+          <div class="contact-info-text">
+            <label>Full Name</label>
+            <p>${escapeHtml(user.name || 'Not provided')}</p>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <i class="fas fa-envelope"></i>
+          <div class="contact-info-text">
+            <label>Email Address</label>
+            <p><a href="mailto:${escapeHtml(user.email)}">${escapeHtml(user.email)}</a></p>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <i class="fas fa-phone"></i>
+          <div class="contact-info-text">
+            <label>Phone Number</label>
+            <p>${escapeHtml(user.phone || 'Not provided')}</p>
+          </div>
+        </div>
+
+        <div class="contact-info-item">
+          <i class="fas fa-shield-alt"></i>
+          <div class="contact-info-text">
+            <label>Account Role</label>
+            <p>${user.role === 'admin' ? '<span style="background:var(--accent);color:white;padding:0.25rem 0.75rem;border-radius:4px;font-size:0.85rem;">Admin</span>' : '<span style="background:var(--gray-300);color:var(--dark);padding:0.25rem 0.75rem;border-radius:4px;font-size:0.85rem;">User</span>'}</p>
+          </div>
+        </div>
+      `;
+
+      userSection.style.display = 'block';
+      loginSection.style.display = 'none';
+    }
+
+    function displayLoginPrompt() {
+      document.getElementById('user-section').style.display = 'none';
+      document.getElementById('login-section').style.display = 'block';
+    }
+
+    function escapeHtml(text) {
+      const map = {
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#039;'
+      };
+      return text.replace(/[&<>"']/g, m => map[m]);
+    }
+
+    async function sendMessage(event) {
+      event.preventDefault();
+      
+      const name = document.getElementById('msg-name').value.trim();
+      const email = document.getElementById('msg-email').value.trim();
+      const phone = document.getElementById('msg-phone').value.trim();
+      const subject = document.getElementById('msg-subject').value.trim();
+      const message = document.getElementById('msg-message').value.trim();
+
+      if (!name || !email || !subject || !message) {
+        showToast('Please fill in all required fields', 'error');
+        return;
+      }
+
+      showToast('Message submitted successfully! We will contact you soon.', 'success');
+      document.getElementById('contact-form').reset();
+    }
+
+    // Initialize
+    checkUserStatus();
+  </script>
+</body>
+</html>

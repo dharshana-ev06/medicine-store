@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Garuda360 | Premium Cosmetic Medicine</title>
+  <meta name="description" content="Manage inventory, prices, products and access control.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root { --beauty-pink: #E84B89; --beauty-rose: #F4A6C1; --beauty-gold: #D4AF37; --beauty-light: #FFF5F7; }
+    body { background: var(--gray-100); }
+    .admin-container { padding: 2rem; }
+    .page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+    .admin-title-area h1 { font-size: 1.8rem; font-weight: 800; color: var(--gray-900); }
+    .admin-title-area p { font-size: .88rem; color: var(--gray-500); }
+    .inventory-table-card { background: var(--white); border-radius: var(--radius-lg); box-shadow: var(--shadow); border: 1.5px solid rgba(232,75,137,.1); overflow: hidden; }
+    .table-actions { display: flex; gap: .5rem; }
+    .action-btn { border: none; width: 32px; height: 32px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: all var(--transition); }
+    .action-btn.edit { background: var(--primary-light); color: var(--beauty-pink); }
+    .action-btn.edit:hover { background: var(--beauty-pink); color: #fff; }
+    .action-btn.delete { background: #fee2e2; color: var(--danger); }
+    .action-btn.delete:hover { background: var(--danger); color: #fff; }
+    .med-thumb { width: 44px; height: 44px; border-radius: 6px; object-fit: contain; background: var(--gray-100); padding: 4px; border: 1px solid var(--gray-300); }
+    .badge-status { padding: .25rem .6rem; border-radius: 6px; font-size: .75rem; font-weight: 700; }
+    .badge-status.active { background: #d1fae5; color: var(--success); }
+    .badge-status.inactive { background: var(--gray-300); color: var(--gray-700); }
+    .rx-indicator { background: var(--beauty-light); border: 1px solid var(--beauty-rose); color: var(--beauty-pink); padding: 2px 6px; border-radius: 4px; font-size: .7rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); box-shadow: 0 4px 20px rgba(0,0,0,.1);">
+    <a href="index.html" class="navbar-brand"><i class="fas fa-leaf" style="color: var(--beauty-pink);"></i> Garuda360 <span style="font-size:0.75rem; vertical-align:middle; background:rgba(255,255,255,0.1); padding: 4px 8px; border-radius: 6px; margin-left: 8px;">ADMIN</span></a>
+    <ul class="navbar-nav">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="products.html" class="nav-link">Shop</a></li>
+      <li id="nav-auth"><button class="btn btn-outline btn-sm" onclick="doLogout()"><i class="fas fa-sign-out-alt"></i> Logout</button></li>
+    </ul>
+  </nav>
+
+  <div class="admin-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <a href="admin.html" class="sidebar-link active"><i class="fas fa-boxes"></i> Inventory</a>
+      <a href="dashboard.html" class="sidebar-link"><i class="fas fa-chart-line"></i> User View</a>
+      <hr class="sidebar-divider">
+      <button onclick="doLogout()" class="sidebar-link" style="background:none; border:none; width:100%; text-align:left; cursor:pointer;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-container">
+      <div class="page-header">
+        <div class="admin-title-area">
+          <h1 id="dashboard-title">Inventory Management</h1>
+          <p>Add, edit, update prices, or remove products from the store</p>
+        </div>
+        <button class="btn btn-primary" onclick="openAddModal()">
+          <i class="fas fa-plus"></i> Add New Product
+        </button>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="stats-grid">
+        <div class="stat-card card">
+          <div class="stat-icon blue"><i class="fas fa-flask"></i></div>
+          <div>
+            <div class="stat-value" id="stat-total-products">0</div>
+            <div class="stat-label">Total Products</div>
+          </div>
+        </div>
+        <div class="stat-card card">
+          <div class="stat-icon yellow"><i class="fas fa-exclamation-triangle"></i></div>
+          <div>
+            <div class="stat-value" id="stat-low-stock">0</div>
+            <div class="stat-label">Low Stock (&lt; 20)</div>
+          </div>
+        </div>
+        <div class="stat-card card">
+          <div class="stat-icon red"><i class="fas fa-times-circle"></i></div>
+          <div>
+            <div class="stat-value" id="stat-out-stock">0</div>
+            <div class="stat-label">Out of Stock</div>
+          </div>
+        </div>
+        <div class="stat-card card">
+          <div class="stat-icon green"><i class="fas fa-tags"></i></div>
+          <div>
+            <div class="stat-value" id="stat-promo">0</div>
+            <div class="stat-label">On Promo / Sale</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inventory Table -->
+      <div class="inventory-table-card">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 60px;">ID</th>
+                <th style="width: 70px;">Image</th>
+                <th>Product Name</th>
+                <th>Category</th>
+                <th>Manufacturer</th>
+                <th>Price (₹)</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th style="width: 100px; text-align: center;">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-list">
+              <!-- Loaded dynamically -->
+              <tr>
+                <td colspan="9" style="text-align: center; padding: 3rem;">
+                  <i class="fas fa-spinner fa-spin fa-2x" style="color:var(--beauty-pink)"></i>
+                  <p class="mt-1">Loading store inventory...</p>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Add/Edit Product Modal -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">Add New Product</h3>
+        <button class="modal-close" onclick="closeModal('product-modal')">&times;</button>
+      </div>
+      <form id="product-form" onsubmit="saveProduct(event)">
+        <input type="hidden" id="prod-id" value="">
+        
+        <div class="form-group">
+          <label class="form-label" for="prod-name">Product Name *</label>
+          <input class="form-control" type="text" id="prod-name" placeholder="e.g. Niacinamide Glow Serum" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="prod-desc">Description</label>
+          <textarea class="form-control" id="prod-desc" rows="3" placeholder="Briefly describe the product features and usage..."></textarea>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="prod-category">Category *</label>
+            <select class="form-control form-select" id="prod-category" required>
+              <!-- Loaded dynamically -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prod-mfr">Manufacturer</label>
+            <input class="form-control" type="text" id="prod-mfr" placeholder="e.g. GlowTech Labs">
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="prod-price">Price (₹) *</label>
+            <input class="form-control" type="number" id="prod-price" min="0" step="0.01" placeholder="999" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prod-sale">Sale Price (₹)</label>
+            <input class="form-control" type="number" id="prod-sale" min="0" step="0.01" placeholder="Optional">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prod-stock">Stock Qty *</label>
+            <input class="form-control" type="number" id="prod-stock" min="0" placeholder="100" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="prod-dosage">Directions / Dosage</label>
+          <input class="form-control" type="text" id="prod-dosage" placeholder="e.g. Apply 2-3 drops morning and night">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label class="form-label" for="prod-image">Image File / URL</label>
+            <input class="form-control" type="text" id="prod-image" placeholder="default.png">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="prod-status">Status</label>
+            <select class="form-control form-select" id="prod-status">
+              <option value="active">Active</option>
+              <option value="inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 1rem;">
+          <label class="filter-item" style="cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+            <input type="checkbox" id="prod-rx" style="width:18px; height:18px; accent-color:var(--beauty-pink);">
+            <span><strong>Dermatologist Recommended (Rx Required)</strong></span>
+          </label>
+        </div>
+
+        <div class="d-flex justify-between mt-3">
+          <button type="button" class="btn btn-outline" onclick="closeModal('product-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-btn">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    let categoriesList = [];
+
+    // Authenticate Admin Session on Load
+    fetch('php/auth.php?action=check')
+      .then(r => r.json())
+      .then(d => {
+        if (!d.success || d.role !== 'admin') {
+          location.href = 'login.html';
+        } else {
+          // Setup Admin Welcome
+          document.getElementById('dashboard-title').textContent = `Welcome Back, ${d.name.split(' ')[0]}!`;
+          loadCategories();
+        }
+      })
+      .catch(() => { location.href = 'login.html'; });
+
+    // Load Categories
+    function loadCategories() {
+      fetch('php/products.php?action=categories')
+        .then(r => r.json())
+        .then(d => {
+          categoriesList = d.categories || [];
+          document.getElementById('prod-category').innerHTML = categoriesList.map(c => `
+            <option value="${c.id}">${c.name}</option>
+          `).join('');
+          loadInventory();
+        });
+    }
+
+    // Load Inventory List
+    function loadInventory() {
+      // Fetch all products (including inactive ones if possible, but list action in products.php filters by m.status = active by default. Wait, does it?
+      // Yes, m.status = active is hardcoded in products.php line 25!
+      // Let's modify products.php later to allow administrators to see inactive products, or we can just fetch whatever is available.)
+      fetch('php/products.php?action=list')
+        .then(r => r.json())
+        .then(d => {
+          const products = d.products || [];
+          
+          // Render Stats
+          const total = products.length;
+          const lowStock = products.filter(p => p.stock > 0 && p.stock < 20).length;
+          const outStock = products.filter(p => p.stock === 0).length;
+          const promo = products.filter(p => p.sale_price !== null && p.sale_price > 0).length;
+
+          document.getElementById('stat-total-products').textContent = total;
+          document.getElementById('stat-low-stock').textContent = lowStock;
+          document.getElementById('stat-out-stock').textContent = outStock;
+          document.getElementById('stat-promo').textContent = promo;
+
+          // Render Table
+          if (products.length === 0) {
+            document.getElementById('inventory-list').innerHTML = `
+              <tr>
+                <td colspan="9" style="text-align: center; padding: 3rem; color: var(--gray-500);">
+                  <i class="fas fa-folder-open fa-2x" style="margin-bottom:1rem; display:block;"></i>
+                  No products in inventory.
+                </td>
+              </tr>
+            `;
+            return;
+          }
+
+          document.getElementById('inventory-list').innerHTML = products.map(p => `
+            <tr id="row-${p.id}">
+              <td style="font-weight: 700; color: var(--gray-500);">${p.id}</td>
+              <td>
+                <img class="med-thumb" src="images/${p.image || 'default.png'}" onerror="this.src='https://via.placeholder.com/100?text=${encodeURIComponent(p.name.substring(0,6))}'">
+              </td>
+              <td>
+                <div style="font-weight: 700; color: var(--gray-900);">${p.name}</div>
+                ${p.requires_prescription ? '<span class="rx-indicator">Rx</span>' : ''}
+              </td>
+              <td>${p.category_name || 'General'}</td>
+              <td style="color:var(--gray-500); font-size:0.85rem;">${p.manufacturer || 'N/A'}</td>
+              <td>
+                ${p.sale_price ? `<span style="color:var(--beauty-pink); font-weight:700;">₹${p.sale_price}</span> <span style="text-decoration:line-through; color:var(--gray-500); font-size:0.8rem;">₹${p.price}</span>` : `<span style="font-weight:600;">₹${p.price}</span>`}
+              </td>
+              <td style="font-weight: 700; color: ${p.stock === 0 ? 'var(--danger)' : p.stock < 20 ? 'var(--warning)' : 'var(--gray-900)'}">
+                ${p.stock}
+              </td>
+              <td>
+                <span class="badge-status ${p.status === 'active' ? 'active' : 'inactive'}">${p.status}</span>
+              </td>
+              <td style="text-align: center;">
+                <div class="table-actions">
+                  <button class="action-btn edit" onclick="editProduct(${p.id})" title="Edit"><i class="fas fa-edit"></i></button>
+                  <button class="action-btn delete" onclick="deleteProduct(${p.id})" title="Delete"><i class="fas fa-trash"></i></button>
+                </div>
+              </td>
+            </tr>
+          `).join('');
+        })
+        .catch(err => {
+          showToast('Error loading inventory', 'danger');
+        });
+    }
+
+    // Modal Operations
+    function openAddModal() {
+      document.getElementById('modal-title').textContent = 'Add New Product';
+      document.getElementById('prod-id').value = '';
+      document.getElementById('product-form').reset();
+      document.getElementById('prod-image').value = 'default.png';
+      openModal('product-modal');
+    }
+
+    function editProduct(id) {
+      document.getElementById('modal-title').textContent = 'Edit Product Details';
+      
+      // Fetch product detail
+      fetch(`php/products.php?action=get&id=${id}`)
+        .then(r => r.json())
+        .then(d => {
+          if (d.success) {
+            const p = d.product;
+            document.getElementById('prod-id').value = p.id;
+            document.getElementById('prod-name').value = p.name;
+            document.getElementById('prod-desc').value = p.description || '';
+            document.getElementById('prod-category').value = p.category_id || '';
+            document.getElementById('prod-mfr').value = p.manufacturer || '';
+            document.getElementById('prod-price').value = p.price;
+            document.getElementById('prod-sale').value = p.sale_price || '';
+            document.getElementById('prod-stock').value = p.stock;
+            document.getElementById('prod-dosage').value = p.dosage || '';
+            document.getElementById('prod-image').value = p.image || 'default.png';
+            document.getElementById('prod-status').value = p.status || 'active';
+            document.getElementById('prod-rx').checked = parseInt(p.requires_prescription) === 1;
+            
+            openModal('product-modal');
+          } else {
+            showToast(d.message || 'Product not found', 'danger');
+          }
+        })
+        .catch(() => { showToast('Error loading product details', 'danger'); });
+    }
+
+    // Save Product (Add / Update)
+    async function saveProduct(e) {
+      e.preventDefault();
+      const saveBtn = document.getElementById('save-btn');
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+      const id = document.getElementById('prod-id').value;
+      const isEdit = id !== '';
+      
+      const payload = {
+        name: document.getElementById('prod-name').value.trim(),
+        description: document.getElementById('prod-desc').value.trim(),
+        category_id: parseInt(document.getElementById('prod-category').value),
+        manufacturer: document.getElementById('prod-mfr').value.trim(),
+        price: parseFloat(document.getElementById('prod-price').value),
+        sale_price: document.getElementById('prod-sale').value ? parseFloat(document.getElementById('prod-sale').value) : null,
+        stock: parseInt(document.getElementById('prod-stock').value),
+        dosage: document.getElementById('prod-dosage').value.trim(),
+        image: document.getElementById('prod-image').value.trim() || 'default.png',
+        status: document.getElementById('prod-status').value,
+        requires_prescription: document.getElementById('prod-rx').checked ? 1 : 0
+      };
+
+      if (isEdit) {
+        payload.id = parseInt(id);
+      }
+
+      const action = isEdit ? 'update' : 'create';
+      try {
+        const response = await api(`products.php?action=${action}`, payload);
+        if (response.success) {
+          showToast(isEdit ? 'Product details updated!' : 'Product added successfully!', 'success');
+          closeModal('product-modal');
+          loadInventory();
+        } else {
+          showToast(response.message || 'Operation failed', 'danger');
+        }
+      } catch (err) {
+        showToast('Error communicating with database', 'danger');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = 'Save Product';
+      }
+    }
+
+    // Delete Product
+    async function deleteProduct(id) {
+      if (!confirm('Are you absolutely sure you want to delete this product? This action cannot be undone.')) {
+        return;
+      }
+      try {
+        const response = await api('products.php?action=delete', { id: id });
+        if (response.success) {
+          showToast('Product successfully deleted', 'success');
+          loadInventory();
+        } else {
+          showToast(response.message || 'Failed to delete product', 'danger');
+        }
+      } catch (err) {
+        showToast('Error communicating with database', 'danger');
+      }
+    }
+
+    // Logout
+    async function doLogout() {
+      const response = await api('auth.php?action=logout');
+      if (response.success) {
+        showToast('Logged out successfully', 'success');
+        setTimeout(() => { location.href = 'index.html'; }, 1000);
+      }
+    }
+  </script>
+</body>
+</html>

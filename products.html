@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop — Garuda360 | Premium Cosmetic Medicine</title>
+  <meta name="description" content="Premium cosmetic medicine, skincare, and beauty products. Dermatologist-approved, clinically proven.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root { --beauty-pink: #E84B89; --beauty-rose: #F4A6C1; --beauty-gold: #D4AF37; --beauty-light: #FFF5F7; }
+    .shop-layout { display: grid; grid-template-columns: 260px 1fr; gap: 2.5rem; align-items: start; }
+    .filter-panel { background: var(--white); border-radius: var(--radius-lg); padding: 1.8rem; box-shadow: 0 4px 20px rgba(232,75,137,.08); position: sticky; top: 90px; border: 2px solid rgba(232,75,137,.15); }
+    .filter-heading { font-weight: 700; color: var(--beauty-pink); margin-bottom: 1.2rem; padding-bottom: .8rem; border-bottom: 2px solid var(--beauty-pink); }
+    .filter-item { display: flex; align-items: center; gap: .6rem; padding: .5rem 0; cursor: pointer; font-size: .92rem; }
+    .filter-item input[type="checkbox"] { accent-color: var(--beauty-pink); width: 18px; height: 18px; }
+    .filter-item label { cursor: pointer; flex: 1; }
+    .results-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.8rem; }
+    .sort-select { padding: .55rem 1rem; border: 2px solid var(--beauty-pink); border-radius: var(--radius); font-family: var(--font); font-size: .9rem; outline: none; cursor: pointer; transition: all var(--transition); color: var(--beauty-pink); }
+    .sort-select:focus { border-color: var(--beauty-pink); box-shadow: 0 0 0 3px rgba(232,75,137,.1); }
+    .no-results { text-align: center; padding: 4rem; color: var(--gray-500); }
+    @media (max-width: 768px) { .shop-layout { grid-template-columns: 1fr; } .filter-panel { position: static; } }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); box-shadow: 0 4px 20px rgba(0,0,0,.1);">
+    <a href="index.html" class="navbar-brand"><i class="fas fa-leaf" style="color: var(--beauty-pink);"></i> Garuda360</a>
+    <ul class="navbar-nav">
+      <li><a href="index.html"    class="nav-link">Home</a></li>
+      <li><a href="products.html" class="nav-link active">Shop</a></li>
+      <li><a href="contact.html"     class="nav-link">Support</a></li>
+      <li><a href="cart.html"     class="nav-link cart-badge"><i class="fas fa-shopping-bag"></i><span class="badge" id="cart-count" style="display:none;background:var(--beauty-pink);">0</span></a></li>
+      <li id="nav-auth"><a href="login.html" class="btn btn-primary btn-sm" style="background: linear-gradient(135deg, var(--beauty-pink), var(--beauty-rose));border:none;">Login</a></li>
+    </ul>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+
+      <!-- Search Bar -->
+      <div style="margin-bottom: 3rem;">
+        <h1 style="color: var(--beauty-pink); text-align: center; margin-bottom: 2rem;">Our Collection</h1>
+        <div class="search-wrap">
+          <input type="text" id="search-input" placeholder="Search serums, moisturizers, masks…" autocomplete="off" style="font-size: 1.05rem; padding: 1.1rem 3.5rem 1.1rem 1.5rem;">
+          <button class="search-btn" style="background: linear-gradient(135deg, var(--beauty-pink), var(--beauty-rose));"><i class="fas fa-search"></i></button>
+        </div>
+      </div>
+
+      <div class="shop-layout">
+
+        <!-- Filter Sidebar -->
+        <aside class="filter-panel">
+          <div class="filter-heading"><i class="fas fa-sliders-h"></i> Filter by</div>
+
+          <div class="filter-heading" style="font-size:.88rem;margin-top:1.5rem;color:var(--gray-900);">Categories</div>
+          <div id="cat-filters"><!-- loaded --></div>
+
+          <div class="filter-heading" style="font-size:.88rem;margin-top:1rem;color:var(--gray-900);">Type</div>
+          <div class="filter-item">
+            <input type="checkbox" id="rx-only" onchange="applyFilters()">
+            <label for="rx-only">Dermatologist Recommended</label>
+          </div>
+          <div class="filter-item">
+            <input type="checkbox" id="otc-only" onchange="applyFilters()">
+            <label for="otc-only">General Use</label>
+          </div>
+
+          <div class="filter-heading" style="font-size:.88rem;margin-top:1rem;color:var(--gray-900);">Availability</div>
+          <div class="filter-item">
+            <input type="checkbox" id="in-stock" onchange="applyFilters()" checked>
+            <label for="in-stock">In Stock Only</label>
+          </div>
+
+          <button class="btn btn-outline w-100 mt-2" style="border-color: var(--beauty-pink); color: var(--beauty-pink);" onclick="clearFilters()">Clear All</button>
+        </aside>
+
+        <!-- Products Area -->
+        <div>
+          <div class="results-header">
+            <p id="results-count" style="color:var(--gray-500);font-size:.9rem;"></p>
+            <select class="sort-select" id="sort-select" onchange="applyFilters()">
+              <option value="default">Sort: Default</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+
+          <div class="products-grid" id="products-grid">
+            <div style="grid-column:1/-1;text-align:center;padding:3rem;color:var(--gray-500);">
+              <i class="fas fa-spinner fa-spin fa-2x"></i><p class="mt-2">Loading products…</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); color: rgba(255,255,255,.7); text-align: center; padding: 2rem; border-top: 2px solid var(--beauty-pink);">
+    <div class="container">
+      <p style="margin-bottom:.5rem;"><strong style="background: linear-gradient(135deg, var(--beauty-pink), var(--beauty-gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Garuda360 © 2024</strong> - Premium Cosmetic Medicine</p>
+      <p style="font-size:.85rem;">Science-backed beauty <span style="color:var(--beauty-pink);">💖</span> for radiant skin</p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+  <script>
+    let allProducts = [];
+    let allCategories = [];
+
+    // Read URL params
+    const urlParams = new URLSearchParams(location.search);
+    const initCat = urlParams.get('cat') || '';
+    const initQ   = urlParams.get('q')   || '';
+    if (initQ) document.getElementById('search-input').value = initQ;
+
+    // Load categories for filters
+    fetch('php/products.php?action=categories')
+      .then(r => r.json())
+      .then(d => {
+        allCategories = d.categories;
+        document.getElementById('cat-filters').innerHTML = d.categories.map(c => `
+          <div class="filter-item">
+            <input type="checkbox" id="cat-${c.id}" value="${c.id}" ${c.id == initCat ? 'checked' : ''} onchange="applyFilters()">
+            <label for="cat-${c.id}">${c.name}</label>
+          </div>`).join('');
+        loadProducts();
+      });
+
+    function loadProducts() {
+      fetch('php/products.php?action=list')
+        .then(r => r.json())
+        .then(d => { allProducts = d.products || []; applyFilters(); });
+    }
+
+    function applyFilters() {
+      const q        = document.getElementById('search-input').value.toLowerCase();
+      const sort     = document.getElementById('sort-select').value;
+      const inStock  = document.getElementById('in-stock').checked;
+      const rxOnly   = document.getElementById('rx-only').checked;
+      const otcOnly  = document.getElementById('otc-only').checked;
+      const selCats  = [...document.querySelectorAll('#cat-filters input:checked')].map(i => i.value);
+
+      let products = allProducts.filter(p => {
+        const matchQ   = !q || p.name.toLowerCase().includes(q) || (p.manufacturer||'').toLowerCase().includes(q);
+        const matchCat = !selCats.length || selCats.includes(String(p.category_id));
+        const matchStk = !inStock || p.stock > 0;
+        const matchRx  = (!rxOnly && !otcOnly) || (rxOnly && p.requires_prescription == 1) || (otcOnly && p.requires_prescription == 0);
+        return matchQ && matchCat && matchStk && matchRx;
+      });
+
+      if (sort === 'price-asc')  products.sort((a,b) => (a.sale_price||a.price) - (b.sale_price||b.price));
+      if (sort === 'price-desc') products.sort((a,b) => (b.sale_price||b.price) - (a.sale_price||a.price));
+      if (sort === 'name')       products.sort((a,b) => a.name.localeCompare(b.name));
+
+      document.getElementById('results-count').textContent = `${products.length} product${products.length !== 1 ? 's' : ''} found`;
+
+      if (!products.length) {
+        document.getElementById('products-grid').innerHTML = `
+          <div class="no-results" style="grid-column:1/-1;">
+            <i class="fas fa-search fa-3x" style="color:var(--gray-300);margin-bottom:1rem;display:block;"></i>
+            <h3>No products found</h3>
+            <p>Try adjusting your search or filters.</p>
+          </div>`;
+        return;
+      }
+
+      document.getElementById('products-grid').innerHTML = products.map(p => `
+        <div class="product-card card" data-name="${p.name}" data-category="${p.category_id}">
+          <div class="product-img-wrap">
+            <img src="images/${p.image || 'default.png'}" alt="${p.name}"
+                 onerror="this.src='https://via.placeholder.com/300x200?text=${encodeURIComponent(p.name)}'">
+            ${p.sale_price ? `<span class="product-badge">SALE</span>` : ''}
+            ${p.requires_prescription ? `<span class="rx-badge">Rx</span>` : ''}
+          </div>
+          <div class="product-info">
+            <div class="product-category">${p.category_name || 'General'}</div>
+            <div class="product-name">${p.name}</div>
+            <div class="product-mfr"><i class="fas fa-building" style="font-size:.75rem;"></i> ${p.manufacturer || 'N/A'}</div>
+            <div class="product-price">
+              <span class="price-current">₹${p.sale_price || p.price}</span>
+              ${p.sale_price ? `<span class="price-original">₹${p.price}</span>` : ''}
+            </div>
+            ${p.stock < 20 && p.stock > 0 ? `<p style="font-size:.75rem;color:var(--warning);margin-top:.3rem;"><i class="fas fa-exclamation-triangle"></i> Only ${p.stock} left</p>` : ''}
+            ${p.stock === 0 ? `<p style="font-size:.75rem;color:var(--danger);margin-top:.3rem;"><i class="fas fa-times-circle"></i> Out of stock</p>` : ''}
+          </div>
+          <div class="card-footer d-flex gap-1">
+            <a href="product-detail.html?id=${p.id}" class="btn btn-outline btn-sm w-100"><i class="fas fa-eye"></i> Details</a>
+            <button class="btn btn-primary btn-sm w-100" data-id="${p.id}"
+                    onclick="addToCart(${p.id})"
+                    ${p.requires_prescription || p.stock === 0 ? 'disabled' : ''}
+                    title="${p.requires_prescription ? 'Prescription required' : p.stock === 0 ? 'Out of stock' : 'Add to cart'}">
+              <i class="fas fa-cart-plus"></i> Add
+            </button>
+          </div>
+        </div>`).join('');
+    }
+
+    document.getElementById('search-input').addEventListener('input', applyFilters);
+
+    function clearFilters() {
+      document.querySelectorAll('#cat-filters input').forEach(i => i.checked = false);
+      document.getElementById('rx-only').checked  = false;
+      document.getElementById('otc-only').checked = false;
+      document.getElementById('in-stock').checked = true;
+      document.getElementById('search-input').value = '';
+      document.getElementById('sort-select').value = 'default';
+      applyFilters();
+    }
+
+    // Nav auth
+    fetch('php/auth.php?action=check').then(r => r.json()).then(d => {
+      if (d.success) {
+        document.getElementById('nav-auth').innerHTML = `
+          <a href="${d.role==='admin'?'admin.html':'dashboard.html'}" class="btn btn-outline btn-sm">${d.name.split(' ')[0]}</a>`;
+      }
+    });
+  </script>
+</body>
+</html>

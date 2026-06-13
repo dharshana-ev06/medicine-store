@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login / Register — Garuda360</title>
+  <meta name="description" content="Sign in or create your Garuda360 account for premium cosmetic medicine.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root { --beauty-pink: #E84B89; --beauty-rose: #F4A6C1; --beauty-gold: #D4AF37; --beauty-light: #FFF5F7; }
+    body { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); min-height: 100vh; display: flex; flex-direction: column; }
+    .auth-wrapper { flex: 1; display: flex; align-items: center; justify-content: center; padding: 2rem 1rem; }
+    .auth-card { width: min(480px, 100%); background: var(--white); border-radius: var(--radius-lg); box-shadow: 0 12px 32px rgba(232,75,137,.15); padding: 3rem; border: 1.5px solid rgba(232,75,137,.1); }
+    .auth-logo { text-align: center; font-size: 1.8rem; font-weight: 900; background: linear-gradient(135deg, var(--beauty-pink), var(--beauty-gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: .5rem; }
+    .auth-logo i { margin-right: .6rem; color: var(--beauty-pink); }
+    .auth-tabs { display: flex; border-radius: var(--radius-lg); overflow: hidden; border: 1.5px solid var(--beauty-pink); margin-bottom: 2rem; background: var(--beauty-light); }
+    .auth-tab { flex: 1; padding: .85rem; text-align: center; font-weight: 600; font-size: .95rem; cursor: pointer; transition: all var(--transition); color: var(--beauty-pink); background: transparent; border: none; font-family: var(--font); }
+    .auth-tab.active { background: linear-gradient(135deg, var(--beauty-pink), var(--beauty-rose)); color: #fff; }
+    .form-panel { display: none; }
+    .form-panel.active { display: block; animation: fadeIn .3s ease; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .divider { text-align: center; color: var(--gray-500); font-size: .85rem; margin: 1.5rem 0; position: relative; }
+    .divider::before, .divider::after { content:''; position:absolute; top:50%; width:45%; height:2px; background: linear-gradient(90deg, transparent, var(--beauty-pink)); }
+    .divider::before { left:0; } .divider::after { right:0; }
+  </style>
+  </style>
+</head>
+<body>
+
+  <nav class="navbar" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); box-shadow: 0 4px 20px rgba(0,0,0,.1);">
+    <a href="index.html" class="navbar-brand"><i class="fas fa-leaf" style="color: var(--beauty-pink);"></i> Garuda360</a>
+    <ul class="navbar-nav">
+      <li><a href="index.html"    class="nav-link">Home</a></li>
+      <li><a href="products.html" class="nav-link">Shop</a></li>
+      <li><a href="contact.html"  class="nav-link">Support</a></li>
+    </ul>
+  </nav>
+
+  <div class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-logo"><i class="fas fa-leaf"></i> Garuda360</div>
+      <p class="text-center mb-3" style="color:var(--gray-500);font-size:.9rem;">Premium cosmetic medicine & skincare</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login"    onclick="switchTab('login')">Sign In</button>
+        <button class="auth-tab"        id="tab-register" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- LOGIN FORM -->
+      <div class="form-panel active" id="panel-login">
+        <div id="login-alert"></div>
+        <form id="login-form" onsubmit="doLogin(event)">
+          <div class="form-group">
+            <label class="form-label" for="login-email">Email Address</label>
+            <input class="form-control" type="email" id="login-email" placeholder="you@email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-pass">Password</label>
+            <input class="form-control" type="password" id="login-pass" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100 mt-2" id="login-btn">
+            <i class="fas fa-sign-in-alt"></i> Sign In
+          </button>
+        </form>
+        <div class="divider mt-3">Test Credentials</div>
+        <div style="background:var(--gray-100);border-radius:var(--radius);padding:1rem;font-size:.85rem;">
+          <b>Admin:</b> admin@medstore.com / password<br>
+          <b>User:</b> user@medstore.com / password
+        </div>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <div class="form-panel" id="panel-register">
+        <div id="register-alert"></div>
+        <form id="register-form" onsubmit="doRegister(event)">
+          <div class="form-group">
+            <label class="form-label" for="reg-name">Full Name</label>
+            <input class="form-control" type="text" id="reg-name" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email Address</label>
+            <input class="form-control" type="email" id="reg-email" placeholder="you@email.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-phone">Phone Number</label>
+            <input class="form-control" type="tel" id="reg-phone" placeholder="9876543210">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-pass">Password <small style="font-weight:400;color:var(--gray-500)">(min 6 chars)</small></label>
+            <input class="form-control" type="password" id="reg-pass" placeholder="••••••••" required minlength="6">
+          </div>
+          <button type="submit" class="btn btn-primary w-100 mt-2" id="register-btn">
+            <i class="fas fa-user-plus"></i> Create Account
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Check if already logged in
+    fetch('php/auth.php?action=check').then(r => r.json()).then(d => {
+      if (d.success) location.href = d.role === 'admin' ? 'admin.html' : 'dashboard.html';
+    });
+
+    // Switch tab (support ?tab=register in URL)
+    function switchTab(tab) {
+      document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.form-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.getElementById('panel-' + tab).classList.add('active');
+    }
+    if (location.hash === '#register') switchTab('register');
+
+    function showAlert(id, msg, type) {
+      document.getElementById(id).innerHTML = `<div class="alert alert-${type}"><i class="fas fa-${type==='success'?'check':'exclamation-circle'}"></i> ${msg}</div>`;
+    }
+
+    async function doLogin(e) {
+      e.preventDefault();
+      const btn = document.getElementById('login-btn');
+      btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Signing in…';
+      const data = await api('auth.php?action=login', {
+        email: document.getElementById('login-email').value,
+        password: document.getElementById('login-pass').value
+      });
+      btn.disabled = false; btn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In';
+      if (data.success) {
+        showAlert('login-alert', 'Login successful! Redirecting…', 'success');
+        setTimeout(() => { location.href = data.role === 'admin' ? 'admin.html' : 'dashboard.html'; }, 800);
+      } else {
+        showAlert('login-alert', data.message, 'danger');
+      }
+    }
+
+    async function doRegister(e) {
+      e.preventDefault();
+      const btn = document.getElementById('register-btn');
+      btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating…';
+      const data = await api('auth.php?action=register', {
+        full_name: document.getElementById('reg-name').value,
+        email:    document.getElementById('reg-email').value,
+        phone:    document.getElementById('reg-phone').value,
+        password: document.getElementById('reg-pass').value
+      });
+      btn.disabled = false; btn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+      if (data.success) {
+        showAlert('register-alert', 'Account created! Please sign in.', 'success');
+        setTimeout(() => switchTab('login'), 1200);
+      } else {
+        showAlert('register-alert', data.message, 'danger');
+      }
+    }
+  </script>
+</body>
+</html>
